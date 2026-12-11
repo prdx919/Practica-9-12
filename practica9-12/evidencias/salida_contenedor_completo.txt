@@ -1,0 +1,991 @@
+Attaching to uif_p9_12_db, uif_p9_12_runner
+uif_p9_12_db  | 
+uif_p9_12_db  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+uif_p9_12_db  | 
+uif_p9_12_db  | 2026-12-09 21:54:10.502 UTC [1] LOG:  starting PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+uif_p9_12_db  | 2026-12-09 21:54:10.502 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+uif_p9_12_db  | 2026-12-09 21:54:10.502 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+uif_p9_12_db  | 2026-12-09 21:54:10.506 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+uif_p9_12_db  | 2026-12-09 21:54:10.515 UTC [30] LOG:  database system was shut down at 2026-12-09 21:50:10 UTC
+uif_p9_12_db  | 2026-12-09 21:54:10.527 UTC [1] LOG:  database system is ready to accept connections
+uif_p9_12_runner  | ######################################################################
+uif_p9_12_runner  | # PRACTICAS 9, 10, 11 Y 12 - EJECUCION AUTOMATIZADA DE UN SOLO COMANDO
+uif_p9_12_runner  | ######################################################################
+uif_p9_12_runner  | 
+uif_p9_12_runner  | >>> [PASO 1A] Primera corrida de reconstruccion desde cero...
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | [1/4] Reiniciando base de datos 'uif_db' desde cero (DROP + CREATE)...
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  pg_terminate_backend 
+uif_p9_12_runner  | ----------------------
+uif_p9_12_runner  | (0 rows)
+uif_p9_12_runner  | 
+uif_p9_12_db      | 2026-12-09 21:54:14.272 UTC [28] LOG:  checkpoint starting: immediate force wait
+uif_p9_12_db      | 2026-12-09 21:54:14.290 UTC [28] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.004 s, total=0.019 s; sync files=5, longest=0.002 s, average=0.001 s; distance=9 kB, estimate=9 kB; lsn=0/2305EB8, redo lsn=0/2305E60
+uif_p9_12_runner  | DROP DATABASE
+uif_p9_12_runner  | CREATE DATABASE
+uif_p9_12_runner  | [2/4] Cargando esquema base normalizado y datos iniciales (01_uif_base.sql)...
+uif_p9_12_runner  |  set_config 
+uif_p9_12_runner  | ------------
+uif_p9_12_runner  |  
+uif_p9_12_runner  | (1 row)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | [3/4] Ejecutando migraciones numeradas en orden...
+uif_p9_12_runner  |   -> Aplicando 004-vistas.sql
+uif_p9_12_runner  |   -> Aplicando 005-historico-lote.sql
+uif_p9_12_runner  |   -> Aplicando 006-disparadores.sql
+uif_p9_12_runner  | psql:/workspace/practica9-12/migraciones/006-disparadores.sql:102: NOTICE:  trigger "trg_before_validar_transaccion_uif" for relation "public.transaccion" does not exist, skipping
+uif_p9_12_runner  | psql:/workspace/practica9-12/migraciones/006-disparadores.sql:153: NOTICE:  trigger "trg_after_auditar_lista_bloqueados" for relation "public.lista_bloqueados" does not exist, skipping
+uif_p9_12_runner  | psql:/workspace/practica9-12/migraciones/006-disparadores.sql:202: NOTICE:  trigger "trg_after_desglose_reporte" for relation "public.desglose" does not exist, skipping
+uif_p9_12_runner  |   -> Aplicando 007-procedimientos.sql
+uif_p9_12_runner  |   -> Aplicando 008-indices.sql
+uif_p9_12_runner  | [4/4] Verificando conteo de renglones por tabla en 'uif_db':
+uif_p9_12_runner  |              tabla              | renglones 
+uif_p9_12_runner  | --------------------------------+-----------
+uif_p9_12_runner  |  alerta                         |       200
+uif_p9_12_runner  |  bien                           |       200
+uif_p9_12_runner  |  bitacora_auditoria_uif         |         0
+uif_p9_12_runner  |  contribuyente                  |         2
+uif_p9_12_runner  |  contribuyente_copia            |         1
+uif_p9_12_runner  |  cuenta_bancaria                |       202
+uif_p9_12_runner  |  cuenta_bancaria_copia          |         1
+uif_p9_12_runner  |  desglose                       |       400
+uif_p9_12_runner  |  desglose_norm                  |         4
+uif_p9_12_runner  |  entidad_norm                   |         2
+uif_p9_12_runner  |  entidad_reportante             |       201
+uif_p9_12_runner  |  expediente                     |       200
+uif_p9_12_runner  |  lista_bloqueados               |       200
+uif_p9_12_runner  |  operacion_vulnerable           |       200
+uif_p9_12_runner  |  operacion_vulnerable_historica |         0
+uif_p9_12_runner  |  persona_fisica                 |       200
+uif_p9_12_runner  |  persona_moral                  |       200
+uif_p9_12_runner  |  reporte_norm                   |         3
+uif_p9_12_runner  |  reporte_uif                    |       200
+uif_p9_12_runner  |  telefono                       |         0
+uif_p9_12_runner  |  transaccion                    |       200
+uif_p9_12_runner  | (21 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | >>> Reconstruccion completa de 'uif_db' finalizada sin errores.
+uif_p9_12_runner  | 
+uif_p9_12_runner  | >>> [PASO 1B] Segunda corrida consecutiva desde cero (Ejercicio 2.1)...
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | [1/4] Reiniciando base de datos 'uif_db' desde cero (DROP + CREATE)...
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  pg_terminate_backend 
+uif_p9_12_runner  | ----------------------
+uif_p9_12_runner  | (0 rows)
+uif_p9_12_runner  | 
+uif_p9_12_db      | 2026-12-09 21:54:15.558 UTC [28] LOG:  checkpoint starting: immediate force wait
+uif_p9_12_db      | 2026-12-09 21:54:15.576 UTC [28] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.007 s, total=0.019 s; sync files=8, longest=0.003 s, average=0.001 s; distance=5089 kB, estimate=5089 kB; lsn=0/27FE670, redo lsn=0/27FE618
+uif_p9_12_runner  | DROP DATABASE
+uif_p9_12_runner  | CREATE DATABASE
+uif_p9_12_runner  | [2/4] Cargando esquema base normalizado y datos iniciales (01_uif_base.sql)...
+uif_p9_12_runner  |  set_config 
+uif_p9_12_runner  | ------------
+uif_p9_12_runner  |  
+uif_p9_12_runner  | (1 row)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | [3/4] Ejecutando migraciones numeradas en orden...
+uif_p9_12_runner  |   -> Aplicando 004-vistas.sql
+uif_p9_12_runner  |   -> Aplicando 005-historico-lote.sql
+uif_p9_12_runner  |   -> Aplicando 006-disparadores.sql
+uif_p9_12_runner  | psql:/workspace/practica9-12/migraciones/006-disparadores.sql:102: NOTICE:  trigger "trg_before_validar_transaccion_uif" for relation "public.transaccion" does not exist, skipping
+uif_p9_12_runner  | psql:/workspace/practica9-12/migraciones/006-disparadores.sql:153: NOTICE:  trigger "trg_after_auditar_lista_bloqueados" for relation "public.lista_bloqueados" does not exist, skipping
+uif_p9_12_runner  | psql:/workspace/practica9-12/migraciones/006-disparadores.sql:202: NOTICE:  trigger "trg_after_desglose_reporte" for relation "public.desglose" does not exist, skipping
+uif_p9_12_runner  |   -> Aplicando 007-procedimientos.sql
+uif_p9_12_runner  |   -> Aplicando 008-indices.sql
+uif_p9_12_runner  | [4/4] Verificando conteo de renglones por tabla en 'uif_db':
+uif_p9_12_runner  |              tabla              | renglones 
+uif_p9_12_runner  | --------------------------------+-----------
+uif_p9_12_runner  |  alerta                         |       200
+uif_p9_12_runner  |  bien                           |       200
+uif_p9_12_runner  |  bitacora_auditoria_uif         |         0
+uif_p9_12_runner  |  contribuyente                  |         2
+uif_p9_12_runner  |  contribuyente_copia            |         1
+uif_p9_12_runner  |  cuenta_bancaria                |       202
+uif_p9_12_runner  |  cuenta_bancaria_copia          |         1
+uif_p9_12_runner  |  desglose                       |       400
+uif_p9_12_runner  |  desglose_norm                  |         4
+uif_p9_12_runner  |  entidad_norm                   |         2
+uif_p9_12_runner  |  entidad_reportante             |       201
+uif_p9_12_runner  |  expediente                     |       200
+uif_p9_12_runner  |  lista_bloqueados               |       200
+uif_p9_12_runner  |  operacion_vulnerable           |       200
+uif_p9_12_runner  |  operacion_vulnerable_historica |         0
+uif_p9_12_runner  |  persona_fisica                 |       200
+uif_p9_12_runner  |  persona_moral                  |       200
+uif_p9_12_runner  |  reporte_norm                   |         3
+uif_p9_12_runner  |  reporte_uif                    |       200
+uif_p9_12_runner  |  telefono                       |         0
+uif_p9_12_runner  |  transaccion                    |       200
+uif_p9_12_runner  | (21 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | >>> Reconstruccion completa de 'uif_db' finalizada sin errores.
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ######################################################################
+uif_p9_12_runner  | # [PASO 2] EJECUTANDO LAS 27 CONSULTAS DE LA PARTE 3 EN ORDEN
+uif_p9_12_runner  | ######################################################################
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 01-proyeccion-orden-1.sql
+uif_p9_12_runner  | Tema    : Proyección, duplicados y orden (1/2)
+uif_p9_12_runner  | Pregunta: ¿Qué combinaciones únicas de sector económico y tipo de reporte regulatorio se han recibido en la UIF, ordenadas alfabéticamente por sector y en orden inverso por tipo de reporte?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |        sector_economico       |         tipo_reporte          
+uif_p9_12_runner  | ------------------------------+-------------------------------
+uif_p9_12_runner  |  Activos Virtuales y Fintech  | Operación Relevante
+uif_p9_12_runner  |  Activos Virtuales y Fintech  | Operación Preocupante
+uif_p9_12_runner  |  Activos Virtuales y Fintech  | Operación Inusual
+uif_p9_12_runner  |  Activos Virtuales y Fintech  | Aviso de Actividad Vulnerable
+uif_p9_12_runner  |  Bancario y Financiero        | Operación Relevante
+uif_p9_12_runner  |  Bancario y Financiero        | Operación Preocupante
+uif_p9_12_runner  |  Bancario y Financiero        | Operación Inusual
+uif_p9_12_runner  |  Bancario y Financiero        | Aviso de Actividad Vulnerable
+uif_p9_12_runner  |  Inmobiliario y Construcción  | Operación Relevante
+uif_p9_12_runner  |  Inmobiliario y Construcción  | Operación Preocupante
+uif_p9_12_runner  |  Inmobiliario y Construcción  | Operación Inusual
+uif_p9_12_runner  |  Inmobiliario y Construcción  | Aviso de Actividad Vulnerable
+uif_p9_12_runner  |  Juegos con Apuesta y Sorteos | Operación Relevante
+uif_p9_12_runner  |  Juegos con Apuesta y Sorteos | Operación Preocupante
+uif_p9_12_runner  |  Juegos con Apuesta y Sorteos | Operación Inusual
+uif_p9_12_runner  |  Juegos con Apuesta y Sorteos | Aviso de Actividad Vulnerable
+uif_p9_12_runner  |  Metales Preciosos y Joyería  | Operación Relevante
+uif_p9_12_runner  |  Metales Preciosos y Joyería  | Operación Preocupante
+uif_p9_12_runner  |  Metales Preciosos y Joyería  | Operación Inusual
+uif_p9_12_runner  |  Metales Preciosos y Joyería  | Aviso de Actividad Vulnerable
+uif_p9_12_runner  |  Notarial y Fe Pública        | Operación Relevante
+uif_p9_12_runner  |  Notarial y Fe Pública        | Operación Preocupante
+uif_p9_12_runner  |  Notarial y Fe Pública        | Operación Inusual
+uif_p9_12_runner  |  Notarial y Fe Pública        | Aviso de Actividad Vulnerable
+uif_p9_12_runner  |  Vehículos y Blindaje         | Operación Relevante
+uif_p9_12_runner  |  Vehículos y Blindaje         | Operación Preocupante
+uif_p9_12_runner  |  Vehículos y Blindaje         | Operación Inusual
+uif_p9_12_runner  |  Vehículos y Blindaje         | Aviso de Actividad Vulnerable
+uif_p9_12_runner  | (28 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 02-proyeccion-orden-2.sql
+uif_p9_12_runner  | Tema    : Proyección, duplicados y orden (2/2)
+uif_p9_12_runner  | Pregunta: ¿En qué combinaciones únicas de divisa y tipo de reporte existen desgloses individuales mayores a $45,000, ordenadas por divisa ascendente y tipo de reporte ascendente?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  divisa |         tipo_reporte          
+uif_p9_12_runner  | --------+-------------------------------
+uif_p9_12_runner  |  CAD    | Aviso de Actividad Vulnerable
+uif_p9_12_runner  |  CAD    | Operación Preocupante
+uif_p9_12_runner  |  CAD    | Operación Relevante
+uif_p9_12_runner  |  CHF    | Aviso de Actividad Vulnerable
+uif_p9_12_runner  |  CHF    | Operación Preocupante
+uif_p9_12_runner  |  CHF    | Operación Relevante
+uif_p9_12_runner  |  EUR    | Aviso de Actividad Vulnerable
+uif_p9_12_runner  |  EUR    | Operación Preocupante
+uif_p9_12_runner  |  EUR    | Operación Relevante
+uif_p9_12_runner  |  GBP    | Aviso de Actividad Vulnerable
+uif_p9_12_runner  |  GBP    | Operación Inusual
+uif_p9_12_runner  |  GBP    | Operación Relevante
+uif_p9_12_runner  |  MXN    | Operación Inusual
+uif_p9_12_runner  |  MXN    | Operación Relevante
+uif_p9_12_runner  |  USD    | Operación Inusual
+uif_p9_12_runner  |  USD    | Operación Preocupante
+uif_p9_12_runner  |  USD    | Operación Relevante
+uif_p9_12_runner  | (17 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 03-condiciones-like.sql
+uif_p9_12_runner  | Tema    : Condiciones: LIKE (1/3)
+uif_p9_12_runner  | Pregunta: ¿Qué personas morales tienen razón social iniciada en 'Despacho' o 'Laboratorios' y su representante legal ostenta título profesional abreviado ('Lic.' o 'Ing.')?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |      rfc      |            razon_social             | representante_legal | fecha_constitucion 
+uif_p9_12_runner  | --------------+-------------------------------------+---------------------+--------------------
+uif_p9_12_runner  |  ZDN230719AXP | Despacho Acevedo y Corrales         | Lic. Rolando Rivas  | 1994-09-16
+uif_p9_12_runner  |  JXE090922OKZ | Despacho Nazario-de la Rosa         | Ing. Pilar Hurtado  | 2015-06-08
+uif_p9_12_runner  |  EDI110325IJI | Despacho Sevilla-Escobar            | Lic. María Trujillo | 2016-02-02
+uif_p9_12_runner  |  SJL220917JRH | Despacho Casanova Garibay y Cazares | Lic. Indira de León | 2024-01-29
+uif_p9_12_runner  | (4 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 04-condiciones-between-in.sql
+uif_p9_12_runner  | Tema    : Condiciones: BETWEEN e IN (2/3)
+uif_p9_12_runner  | Pregunta: ¿Cuáles son los reportes de tipo 'Operación Preocupante' u 'Operación Inusual' recibidos durante el tercer trimestre de 2026 con monto total entre $2,000,000 y $10,000,000 MXN?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_reporte | id_notario |     tipo_reporte      | fecha_recepcion | monto_total 
+uif_p9_12_runner  | ------------+------------+-----------------------+-----------------+-------------
+uif_p9_12_runner  |          78 |        198 | Operación Inusual     | 2026-07-04      |  5014095.88
+uif_p9_12_runner  |         103 |        141 | Operación Inusual     | 2026-07-07      |  3582836.42
+uif_p9_12_runner  |          44 |         30 | Operación Inusual     | 2026-07-15      |  4940299.92
+uif_p9_12_runner  |         151 |        181 | Operación Inusual     | 2026-07-15      |  3010406.91
+uif_p9_12_runner  |          97 |        179 | Operación Inusual     | 2026-08-05      |  9140544.81
+uif_p9_12_runner  |         132 |          9 | Operación Preocupante | 2026-08-13      |  9482743.07
+uif_p9_12_runner  |          98 |         98 | Operación Preocupante | 2026-08-15      |  2794004.83
+uif_p9_12_runner  |          82 |        164 | Operación Inusual     | 2026-09-04      |  7576129.66
+uif_p9_12_runner  |         108 |        115 | Operación Inusual     | 2026-09-09      |  4114318.73
+uif_p9_12_runner  |         176 |        193 | Operación Inusual     | 2026-09-25      |  5558026.93
+uif_p9_12_runner  |         128 |        193 | Operación Preocupante | 2026-09-27      |  7668645.03
+uif_p9_12_runner  | (11 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 05-condiciones-null.sql
+uif_p9_12_runner  | Tema    : Condiciones: Manejo correcto de NULL (3/3)
+uif_p9_12_runner  | Pregunta: ¿Qué cuentas bancarias con saldo superior a $8,300,000 MXN pertenecen a titulares que NO registran ningún oficio en lista_bloqueados (comprobación mediante IS NULL tras reunión externa)?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |   numero_cuenta   |      rfc      |   saldo    | situacion_juridica 
+uif_p9_12_runner  | ------------------+---------------+------------+--------------------
+uif_p9_12_runner  |  2100590128581265 | LPI04032800E  | 8921642.31 | SIN BLOQUEO ACTIVO
+uif_p9_12_runner  |  9894818877545874 | ZNYC5210158G8 | 8502842.02 | SIN BLOQUEO ACTIVO
+uif_p9_12_runner  |  7260337461383218 | WLRQ721003VA2 | 8434497.75 | SIN BLOQUEO ACTIVO
+uif_p9_12_runner  |  7562694668764235 | LAP030128HVN  | 8347602.85 | SIN BLOQUEO ACTIVO
+uif_p9_12_runner  | (4 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 06-agregadas-estadisticas.sql
+uif_p9_12_runner  | Tema    : Funciones agregadas (1/2)
+uif_p9_12_runner  | Pregunta: ¿Cuál es el volumen total de transferencias monitoreadas, el flujo monetario acumulado, el ticket promedio, la transferencia mínima y la máxima en la tabla transaccion?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  total_transferencias | flujo_acumulado | monto_promedio | monto_minimo | monto_maximo 
+uif_p9_12_runner  | ----------------------+-----------------+----------------+--------------+--------------
+uif_p9_12_runner  |                   200 |    100224156.75 |      501120.78 |     12032.35 |    997010.99
+uif_p9_12_runner  | (1 row)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 07-agregadas-nulos.sql
+uif_p9_12_runner  | Tema    : Funciones agregadas y comportamiento ante NULL (2/2)
+uif_p9_12_runner  | Pregunta: Al cruzar todas las entidades reportantes contra reporte_uif, ¿cómo difieren COUNT(*) frente a COUNT(r.id_reporte) y AVG(r.monto_total) frente a AVG(COALESCE(r.monto_total, 0)) debido a las entidades sin reportes (NULL)?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  filas_totales_con_nulos | reportes_no_nulos | entidades_sin_reporte_nulas | suma_ignora_nulos | promedio_solo_no_nulos | promedio_tratando_nulo_como_cero 
+uif_p9_12_runner  | -------------------------+-------------------+-----------------------------+-------------------+------------------------+----------------------------------
+uif_p9_12_runner  |                      276 |               200 |                          76 |     1468616495.28 |             7343082.48 |                       5321074.26
+uif_p9_12_runner  | (1 row)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 08-agrupacion-having-1.sql
+uif_p9_12_runner  | Tema    : Agrupación con HAVING (1/3)
+uif_p9_12_runner  | Pregunta: ¿Qué entidades reportantes han presentado al menos 3 reportes ante la UIF cuyo monto total acumulado rebasa los $28,000,000 MXN?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_notario |          nombre_institucion           |      sector_economico       | cantidad_reportes | monto_acumulado 
+uif_p9_12_runner  | ------------+---------------------------------------+-----------------------------+-------------------+-----------------
+uif_p9_12_runner  |          25 | Esquivel y Vigil y Asociados SA de CV | Bancario y Financiero       |                 3 |     36090878.63
+uif_p9_12_runner  |         179 | Santiago Prieto y Cortés SA de CV     | Vehículos y Blindaje        |                 3 |     30217199.42
+uif_p9_12_runner  |          18 | Gaona y Acosta e Hijos SA de CV       | Metales Preciosos y Joyería |                 3 |     29782798.65
+uif_p9_12_runner  |         148 | Canales y Terán y Asociados SA de CV  | Vehículos y Blindaje        |                 3 |     29583099.61
+uif_p9_12_runner  |          85 | Téllez-Olvera SA de CV                | Bancario y Financiero       |                 3 |     28514662.88
+uif_p9_12_runner  | (5 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 09-agrupacion-having-2.sql
+uif_p9_12_runner  | Tema    : Agrupación combinando WHERE y HAVING (2/3)
+uif_p9_12_runner  | Pregunta: Considerando únicamente transferencias individuales mayores a $300,000 MXN (filtro WHERE previo), ¿qué cuentas emisoras acumulan 2 o más envíos de ese calibre con suma superior a $1,100,000 MXN (filtro HAVING posterior)?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |   cuenta_origen   |  rfc_emisor   | envios_altos | total_enviado_alto 
+uif_p9_12_runner  | ------------------+---------------+--------------+--------------------
+uif_p9_12_runner  |  5446967597850399 | SJL220917JRH  |            3 |         2785974.58
+uif_p9_12_runner  |  8161682681664771 | OYG110309OGX  |            3 |         2388117.68
+uif_p9_12_runner  |  2294493794222726 | QOFP4707153A3 |            4 |         2363328.52
+uif_p9_12_runner  |  6998014831282551 | AUXR490822FPM |            3 |         2045395.48
+uif_p9_12_runner  |  5707724124526482 | WVCW980610IQV |            3 |         2007861.23
+uif_p9_12_runner  |  7887706695651033 | LKHG9407237P5 |            2 |         1809128.34
+uif_p9_12_runner  |  8229000143163782 | OEJ120920EKR  |            3 |         1780709.25
+uif_p9_12_runner  |  6733630304384053 | ZHQP56112508H |            2 |         1743536.32
+uif_p9_12_runner  |  2667463454500130 | COP000307TYT  |            2 |         1742823.94
+uif_p9_12_runner  |  3731260790264202 | JNR191022J9B  |            2 |         1679608.54
+uif_p9_12_runner  |  6385728302345922 | PPM970223B7F  |            2 |         1663336.53
+uif_p9_12_runner  |  2615639639411028 | GPF0408156T1  |            2 |         1607308.18
+uif_p9_12_runner  |  7040232345328795 | NKD111129NGW  |            2 |         1601463.36
+uif_p9_12_runner  |  8496544091512283 | PXZ010414HU7  |            2 |         1568512.09
+uif_p9_12_runner  |  2801661046809953 | RRPV8406067DI |            2 |         1554385.53
+uif_p9_12_runner  |  2115032704873526 | IMGG451115DKN |            2 |         1468483.52
+uif_p9_12_runner  |  7188366313795421 | ABX001128PE6  |            2 |         1443056.43
+uif_p9_12_runner  |  3905783934171980 | PCIZ870411ZS1 |            2 |         1419515.44
+uif_p9_12_runner  |  8611037787003687 | SED1607152J5  |            2 |         1387634.96
+uif_p9_12_runner  |  2100590128581265 | LPI04032800E  |            2 |         1373044.84
+uif_p9_12_runner  |  6221936982655407 | BTK080502IH5  |            2 |         1369676.35
+uif_p9_12_runner  |  5631959940278586 | TMNM671122LA8 |            2 |         1368680.84
+uif_p9_12_runner  |  4759119075699849 | DTG1909089G5  |            2 |         1345414.28
+uif_p9_12_runner  |  7645495950711693 | VZN251215RYO  |            2 |         1302201.38
+uif_p9_12_runner  |  6942850869373460 | VWAT560531L72 |            2 |         1256770.33
+uif_p9_12_runner  | (25 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 10-agrupacion-where-vs-having.sql
+uif_p9_12_runner  | Tema    : Agrupación por categoría y umbral promedio (3/3)
+uif_p9_12_runner  | Pregunta: Entre los bienes valuados en al menos $1,000,000 MXN, ¿qué categorías de bien registran al menos 20 unidades y un valor comercial promedio superior a $5,300,000 MXN?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  tipo_bien | unidades_millonarias | promedio_categoria | maximo_categoria 
+uif_p9_12_runner  | -----------+----------------------+--------------------+------------------
+uif_p9_12_runner  |  Blindaje  |                   24 |         6331952.88 |       9795895.03
+uif_p9_12_runner  |  Vehículo  |                   20 |         5482507.83 |       9747864.58
+uif_p9_12_runner  | (2 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 11-reunion-interna.sql
+uif_p9_12_runner  | Tema    : Reunión interna (1/4)
+uif_p9_12_runner  | Pregunta: ¿Qué operaciones vulnerables se pactaron por más del cuádruple (4x) del valor comercial real del bien involucrado (alerta de lavado por sobrevaluación extrema)?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_operacion | rfc_comprador |       tipo_bien       | valor_comercial | valor_pactado | factor_sobreprecio 
+uif_p9_12_runner  | --------------+---------------+-----------------------+-----------------+---------------+--------------------
+uif_p9_12_runner  |           172 | EZW070806RLR  | Inmueble              |       103341.80 |    2228081.52 |              21.56
+uif_p9_12_runner  |            19 | VHH150425RZD  | Inmueble              |       108178.34 |    2255147.66 |              20.85
+uif_p9_12_runner  |           106 | KZD0304217FL  | Obra de arte          |       308323.58 |    3880989.86 |              12.59
+uif_p9_12_runner  |             7 | VELK920216YIP | Joya o metal precioso |       418321.29 |    4609269.80 |              11.02
+uif_p9_12_runner  |            40 | ECLL840110Q0Y | Activo virtual        |       455877.50 |    3569370.11 |               7.83
+uif_p9_12_runner  |            97 | YLR000217XDW  | Activo virtual        |       245296.40 |    1588047.40 |               6.47
+uif_p9_12_runner  |           100 | KNX080517YT2  | Inmueble              |       878741.12 |    4585806.16 |               5.22
+uif_p9_12_runner  |           130 | OWC121130TBH  | Joya o metal precioso |       418321.29 |    2116085.09 |               5.06
+uif_p9_12_runner  |           183 | DEY07071028X  | Aeronave              |       898076.92 |    4228786.69 |               4.71
+uif_p9_12_runner  |           139 | ILB260220MAE  | Aeronave              |       898076.92 |    4038283.82 |               4.50
+uif_p9_12_runner  |             3 | OAF130120UKW  | Activo virtual        |       579560.77 |    2533871.60 |               4.37
+uif_p9_12_runner  |           125 | VQV260802ZKW  | Embarcación           |       906630.79 |    3774324.44 |               4.16
+uif_p9_12_runner  | (12 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 12-reunion-externa.sql
+uif_p9_12_runner  | Tema    : Reunión externa izquierda vs pérdida en reunión interna (2/4)
+uif_p9_12_runner  | Pregunta: ¿Cuántos reportes UIF y qué monto acumulado registra cada entidad del sector 'Notarial y Fe Pública', conservando explícitamente a las notarías que tienen 0 reportes?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_notario |               nombre_institucion                | total_reportes | monto_reportado 
+uif_p9_12_runner  | ------------+-------------------------------------------------+----------------+-----------------
+uif_p9_12_runner  |           6 | Balderas S.A. SA de CV                          |              0 |            0.00
+uif_p9_12_runner  |          19 | Laboratorios Godínez y Robledo SA de CV         |              0 |            0.00
+uif_p9_12_runner  |          31 | Chapa S.C. SA de CV                             |              0 |            0.00
+uif_p9_12_runner  |          83 | Vanegas-Zavala S. R.L. de C.V. SA de CV         |              0 |            0.00
+uif_p9_12_runner  |         113 | Cantú-Santana SA de CV                          |              0 |            0.00
+uif_p9_12_runner  |         152 | Meza-Almanza SA de CV                           |              0 |            0.00
+uif_p9_12_runner  |        9001 | Notaria Publica No. 182 de la CDMX              |              0 |            0.00
+uif_p9_12_runner  |          39 | Proyectos Córdova Menchaca y Gutiérrez SA de CV |              1 |      3105560.68
+uif_p9_12_runner  |          64 | Estrada-Mendoza S.A. de C.V. SA de CV           |              1 |      4316025.71
+uif_p9_12_runner  |          69 | Rodríquez e Hijos SA de CV                      |              1 |     13953752.15
+uif_p9_12_runner  |         162 | Soliz y Asociados SA de CV                      |              1 |      1016022.36
+uif_p9_12_runner  |         167 | Elizondo-Quintanilla e Hijos SA de CV           |              1 |     13901455.41
+uif_p9_12_runner  |         178 | de la Fuente Rodríguez y Quintana SA de CV      |              1 |     13085512.07
+uif_p9_12_runner  |         187 | Alcántar y Asociados SA de CV                   |              1 |      1683647.37
+uif_p9_12_runner  |          97 | Romo Barrientos y Ordóñez SA de CV              |              2 |     14013693.69
+uif_p9_12_runner  |         106 | Montenegro y Luevano S.C. SA de CV              |              2 |     17327659.95
+uif_p9_12_runner  |         141 | Porras Casárez y Gómez SA de CV                 |              2 |      6145226.55
+uif_p9_12_runner  |         172 | Industrias Berríos y Polanco SA de CV           |              2 |     20175749.67
+uif_p9_12_runner  |           5 | Escamilla y Guerra S.A. SA de CV                |              3 |      8933904.99
+uif_p9_12_runner  |          93 | Rentería-Báez SA de CV                          |              3 |     25949973.92
+uif_p9_12_runner  |         189 | Niño Olivo y Saiz SA de CV                      |              3 |     25229044.08
+uif_p9_12_runner  | (21 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 13-reunion-self-join.sql
+uif_p9_12_runner  | Tema    : Autoreunión / Self-Join (3/4)
+uif_p9_12_runner  | Pregunta: ¿Qué contribuyentes poseen dos cuentas bancarias distintas registradas bajo el mismo RFC (posible esquema de dispersión o fraccionamiento de saldos)?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |       rfc      |     cuenta_a     |  saldo_a   |     cuenta_b     |  saldo_b   | patrimonio_combinado 
+uif_p9_12_runner  | ---------------+------------------+------------+------------------+------------+----------------------
+uif_p9_12_runner  |  ISTW920603BCW | 3591273567853235 | 8308049.61 | 6115334869827455 | 8871890.15 |          17179939.76
+uif_p9_12_runner  |  MPM1312101H6  | 1438783977834992 | 8161569.03 | 7504429714945520 | 7475677.12 |          15637246.15
+uif_p9_12_runner  |  RCI140116T8V  | 5418802171918600 | 6764611.91 | 8575866941300411 | 8659072.61 |          15423684.52
+uif_p9_12_runner  |  SED1607152J5  | 8525616525686056 | 8800057.61 | 8611037787003687 | 5800043.29 |          14600100.90
+uif_p9_12_runner  |  SJL220917JRH  | 5446967597850399 | 7764456.91 | 5495584038141301 | 6422218.69 |          14186675.60
+uif_p9_12_runner  |  XEC120604HGZ  | 6420463132740625 | 6006654.30 | 8667798689116415 | 8022140.34 |          14028794.64
+uif_p9_12_runner  |  VWZ190929EL8  | 4384656520065231 | 6257043.29 | 4854736821927577 | 7445403.44 |          13702446.73
+uif_p9_12_runner  |  JAWE650711H2M | 3534784549443219 | 7736326.23 | 7678223610607232 | 5951329.43 |          13687655.66
+uif_p9_12_runner  |  ZNYC5210158G8 | 8032839298716593 | 5133396.69 | 9894818877545874 | 8502842.02 |          13636238.71
+uif_p9_12_runner  |  EPRG760527E6I | 1615527097233863 | 7962359.71 | 9737989689252528 | 5597889.87 |          13560249.58
+uif_p9_12_runner  |  SED1607152J5  | 3461930721037934 | 4429941.53 | 8525616525686056 | 8800057.61 |          13229999.14
+uif_p9_12_runner  |  RCI140116T8V  | 7004894604443727 | 4481342.45 | 8575866941300411 | 8659072.61 |          13140415.06
+uif_p9_12_runner  |  HVZG561214TN7 | 1691996267280637 | 8724865.06 | 9324742260160401 | 4162648.93 |          12887513.99
+uif_p9_12_runner  |  JAWE650711H2M | 2182034351345457 | 4413482.04 | 3534784549443219 | 7736326.23 |          12149808.27
+uif_p9_12_runner  |  OEJ120920EKR  | 7288220242347356 | 4633081.03 | 8229000143163782 | 7210770.45 |          11843851.48
+uif_p9_12_runner  |  GPF0408156T1  | 2615639639411028 | 4854761.78 | 7899266730035121 | 6889887.97 |          11744649.75
+uif_p9_12_runner  |  RCI140116T8V  | 5418802171918600 | 6764611.91 | 7004894604443727 | 4481342.45 |          11245954.36
+uif_p9_12_runner  |  OIDJ960901X15 | 5094988327296610 | 8669856.40 | 9838773636178697 | 2111981.48 |          10781837.88
+uif_p9_12_runner  |  GVK2404226L1  | 9038275786724196 | 8338511.73 | 9871750119198657 | 2402779.36 |          10741291.09
+uif_p9_12_runner  |  BHQO620813L9T | 4265316267719762 | 2708342.92 | 6342855622254409 | 7766167.95 |          10474510.87
+uif_p9_12_runner  |  JAWE650711H2M | 2182034351345457 | 4413482.04 | 7678223610607232 | 5951329.43 |          10364811.47
+uif_p9_12_runner  |  SED1607152J5  | 3461930721037934 | 4429941.53 | 8611037787003687 | 5800043.29 |          10229984.82
+uif_p9_12_runner  |  BAE160608RP2  | 9603287267815461 | 4240086.00 | 9895349242796968 | 5940877.26 |          10180963.26
+uif_p9_12_runner  |  VBO990723P8I  | 1869227312067828 | 5822475.00 | 5225114202440119 | 4273949.69 |          10096424.69
+uif_p9_12_runner  |  NDW2404175BG  | 4556143342533774 | 2355356.63 | 8014877197360049 | 7237238.34 |           9592594.97
+uif_p9_12_runner  |  EDI110325IJI  | 1295369658985347 | 8737851.39 | 7679088370052320 |  406543.51 |           9144394.90
+uif_p9_12_runner  |  SFT0604233CD  | 2233527547708157 | 3106614.68 | 4730728407555074 | 5403734.38 |           8510349.06
+uif_p9_12_runner  |  XEC120604HGZ  | 8490149035992317 |  284870.91 | 8667798689116415 | 8022140.34 |           8307011.25
+uif_p9_12_runner  |  OEJ120920EKR  | 8229000143163782 | 7210770.45 | 8518688920737506 | 1056595.99 |           8267366.44
+uif_p9_12_runner  |  TYFA700611FEY | 6393169364662274 | 2963908.56 | 7418053520124860 | 5182496.20 |           8146404.76
+uif_p9_12_runner  |  YYO060712DKT  | 1038992020053813 | 5917046.71 | 9775341784813012 | 2157462.62 |           8074509.33
+uif_p9_12_runner  |  GPF0408156T1  | 4276008057789597 | 1098922.89 | 7899266730035121 | 6889887.97 |           7988810.86
+uif_p9_12_runner  |  VBO990723P8I  | 1263540703108165 | 1962466.46 | 1869227312067828 | 5822475.00 |           7784941.46
+uif_p9_12_runner  |  TYFA700611FEY | 7418053520124860 | 5182496.20 | 9085975887089299 | 1801092.83 |           6983589.03
+uif_p9_12_runner  |  CXDL670401Y08 | 4819881118987207 | 1420823.04 | 9579316708782282 | 5119912.58 |           6540735.62
+uif_p9_12_runner  |  XEC120604HGZ  | 6420463132740625 | 6006654.30 | 8490149035992317 |  284870.91 |           6291525.21
+uif_p9_12_runner  |  VBO990723P8I  | 1263540703108165 | 1962466.46 | 5225114202440119 | 4273949.69 |           6236416.15
+uif_p9_12_runner  |  QWT160405DNT  | 1966693877642406 | 1171271.55 | 2316283173472659 | 4928288.62 |           6099560.17
+uif_p9_12_runner  |  GPF0408156T1  | 2615639639411028 | 4854761.78 | 4276008057789597 | 1098922.89 |           5953684.67
+uif_p9_12_runner  |  TWYK6510130TV | 1256187260466201 | 3572357.01 | 4668471385517723 | 2143072.66 |           5715429.67
+uif_p9_12_runner  |  ILB260220MAE  | 8411116574492332 | 4502486.63 | 9837046094658472 | 1202021.46 |           5704508.09
+uif_p9_12_runner  |  OEJ120920EKR  | 7288220242347356 | 4633081.03 | 8518688920737506 | 1056595.99 |           5689677.02
+uif_p9_12_runner  |  QWT160405DNT  | 2316283173472659 | 4928288.62 | 4253069530642795 |  469363.36 |           5397651.98
+uif_p9_12_runner  |  TYFA700611FEY | 6393169364662274 | 2963908.56 | 9085975887089299 | 1801092.83 |           4765001.39
+uif_p9_12_runner  |  TJKO530612HTC | 4671132863528505 | 1007835.31 | 9240434872035169 | 3653090.52 |           4660925.83
+uif_p9_12_runner  |  OYG110309OGX  | 3607252946789883 |  241226.62 | 8161682681664771 | 2942939.49 |           3184166.11
+uif_p9_12_runner  |  AWOX050621HC3 | 2068226289593803 | 1637412.34 | 9167668404995589 | 1531520.89 |           3168933.23
+uif_p9_12_runner  |  QWT160405DNT  | 1966693877642406 | 1171271.55 | 4253069530642795 |  469363.36 |           1640634.91
+uif_p9_12_runner  | (48 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 14-reunion-cuatro-tablas.sql
+uif_p9_12_runner  | Tema    : Reunión de cuatro tablas (4/4)
+uif_p9_12_runner  | Pregunta: ¿Qué expedientes judiciales abiertos derivan de alertas de riesgo 'Crítico' sobre transferencias mayores a $850,000 MXN, indicando el fiscal, el monto y el RFC titular de la cuenta emisora?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  num_expediente |          fiscal_asignado           | id_alerta | nivel_riesgo | id_transaccion |   monto   |  cuenta_emisora  |  rfc_emisor   
+uif_p9_12_runner  | ----------------+------------------------------------+-----------+--------------+----------------+-----------+------------------+---------------
+uif_p9_12_runner  |               1 | Violeta Cantú Muñoz                |       176 | Crítico      |            133 | 939647.00 | 2100590128581265 | LPI04032800E
+uif_p9_12_runner  |              13 | María Cristina Ortiz de Jesús      |       125 | Crítico      |            133 | 939647.00 | 2100590128581265 | LPI04032800E
+uif_p9_12_runner  |             193 | Martín Frías Olivares              |       200 | Crítico      |              3 | 931484.51 | 9059231552006101 | NXJS56032633I
+uif_p9_12_runner  |              70 | Gabriela Lovato Mascareñas         |       197 | Crítico      |            111 | 896706.59 | 9458497750856794 | MCBL930804LJD
+uif_p9_12_runner  |              73 | Lic. Genaro Núñez                  |       119 | Crítico      |            167 | 894657.49 | 1169389549057533 | YJY130510LA1
+uif_p9_12_runner  |             121 | María Cristina Ofelia Alcala Soria |       191 | Crítico      |             85 | 871353.49 | 2801661046809953 | RRPV8406067DI
+uif_p9_12_runner  | (6 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 15-conjuntos-intersect.sql
+uif_p9_12_runner  | Tema    : Operaciones de conjuntos: INTERSECT (1/2)
+uif_p9_12_runner  | Pregunta: ¿Qué RFCs aparecen simultáneamente como titulares de cuenta bancaria, participantes en operaciones vulnerables y fichados en la lista de bloqueados de la UIF?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |       rfc      
+uif_p9_12_runner  | ---------------
+uif_p9_12_runner  |  BCU100623QE4
+uif_p9_12_runner  |  BDDE710412LZM
+uif_p9_12_runner  |  CLHA5609121WJ
+uif_p9_12_runner  |  CXDL670401Y08
+uif_p9_12_runner  |  CZDZ600311409
+uif_p9_12_runner  |  ECLL840110Q0Y
+uif_p9_12_runner  |  EZS04121472I
+uif_p9_12_runner  |  GBG070115DAN
+uif_p9_12_runner  |  GMR0005103OD
+uif_p9_12_runner  |  GVK2404226L1
+uif_p9_12_runner  |  HBF0302262VF
+uif_p9_12_runner  |  IIZK890116S9X
+uif_p9_12_runner  |  ILB260220MAE
+uif_p9_12_runner  |  ISTW920603BCW
+uif_p9_12_runner  |  JJFG5505017XV
+uif_p9_12_runner  |  KLT260226IQ2
+uif_p9_12_runner  |  MPM1312101H6
+uif_p9_12_runner  |  OCL150413MRU
+uif_p9_12_runner  |  OVPD740805EL6
+uif_p9_12_runner  |  PEH051113YE0
+uif_p9_12_runner  |  QRSR6704204W6
+uif_p9_12_runner  |  RRPV8406067DI
+uif_p9_12_runner  |  SCU010209AT7
+uif_p9_12_runner  |  USC190403FZW
+uif_p9_12_runner  |  VELK920216YIP
+uif_p9_12_runner  |  VTRN621210XPN
+uif_p9_12_runner  |  VWAT560531L72
+uif_p9_12_runner  |  VWZ190929EL8
+uif_p9_12_runner  |  WPUS640719T9N
+uif_p9_12_runner  |  XEC120604HGZ
+uif_p9_12_runner  |  YIQ9809042LM
+uif_p9_12_runner  |  YYO060712DKT
+uif_p9_12_runner  |  ZNHC710914GIG
+uif_p9_12_runner  |  ZVY9903102KK
+uif_p9_12_runner  | (34 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 16-conjuntos-except.sql
+uif_p9_12_runner  | Tema    : Operaciones de conjuntos: EXCEPT (2/2)
+uif_p9_12_runner  | Pregunta: ¿Qué identificadores de notario/entidad registraron operaciones vulnerables pero jamás han enviado un solo reporte oficial a la UIF (omisión de aviso regulatorio)?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_notario 
+uif_p9_12_runner  | ------------
+uif_p9_12_runner  |           1
+uif_p9_12_runner  |           3
+uif_p9_12_runner  |           7
+uif_p9_12_runner  |          16
+uif_p9_12_runner  |          19
+uif_p9_12_runner  |          22
+uif_p9_12_runner  |          28
+uif_p9_12_runner  |          37
+uif_p9_12_runner  |          38
+uif_p9_12_runner  |          46
+uif_p9_12_runner  |          48
+uif_p9_12_runner  |          52
+uif_p9_12_runner  |          54
+uif_p9_12_runner  |          58
+uif_p9_12_runner  |          61
+uif_p9_12_runner  |          67
+uif_p9_12_runner  |          70
+uif_p9_12_runner  |          73
+uif_p9_12_runner  |          82
+uif_p9_12_runner  |          83
+uif_p9_12_runner  |          86
+uif_p9_12_runner  |          90
+uif_p9_12_runner  |          92
+uif_p9_12_runner  |         104
+uif_p9_12_runner  |         108
+uif_p9_12_runner  |         113
+uif_p9_12_runner  |         114
+uif_p9_12_runner  |         116
+uif_p9_12_runner  |         119
+uif_p9_12_runner  |         120
+uif_p9_12_runner  |         127
+uif_p9_12_runner  |         128
+uif_p9_12_runner  |         131
+uif_p9_12_runner  |         133
+uif_p9_12_runner  |         140
+uif_p9_12_runner  |         143
+uif_p9_12_runner  |         150
+uif_p9_12_runner  |         152
+uif_p9_12_runner  |         182
+uif_p9_12_runner  |         186
+uif_p9_12_runner  |         190
+uif_p9_12_runner  |         196
+uif_p9_12_runner  | (42 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 17-subconsulta-where-escalar.sql
+uif_p9_12_runner  | Tema    : Subconsulta escalar de una sola fila en WHERE (1/3)
+uif_p9_12_runner  | Pregunta: ¿Qué transferencias bancarias superan en más del 90% (1.9x) al monto promedio global de todas las transacciones registradas?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_transaccion |  cuenta_origen   |  cuenta_destino  |   monto   | promedio_global 
+uif_p9_12_runner  | ----------------+------------------+------------------+-----------+-----------------
+uif_p9_12_runner  |              42 | 2745730319204663 | 5450459302319412 | 997010.99 |       501120.78
+uif_p9_12_runner  |              44 | 5631959940278586 | 7533366698248281 | 994407.33 |       501120.78
+uif_p9_12_runner  |             103 | 9894818877545874 | 3607252946789883 | 988244.49 |       501120.78
+uif_p9_12_runner  |              97 | 8575866941300411 | 2115032704873526 | 986374.76 |       501120.78
+uif_p9_12_runner  |              79 | 6221936982655407 | 3534784549443219 | 978571.54 |       501120.78
+uif_p9_12_runner  |              52 | 7887706695651033 | 4826300802266222 | 978494.52 |       501120.78
+uif_p9_12_runner  |             145 | 3731260790264202 | 4980622148760275 | 977366.96 |       501120.78
+uif_p9_12_runner  |               7 | 4465798586728229 | 6521020379366730 | 975999.40 |       501120.78
+uif_p9_12_runner  |              54 | 5407595300107752 | 8525616525686056 | 971694.81 |       501120.78
+uif_p9_12_runner  |             192 | 2068226289593803 | 4884333020521633 | 961890.36 |       501120.78
+uif_p9_12_runner  |             140 | 8602343777360470 | 4825397826212336 | 959181.01 |       501120.78
+uif_p9_12_runner  |              43 | 8611037787003687 | 1615527097233863 | 958036.64 |       501120.78
+uif_p9_12_runner  |              33 | 7533366698248281 | 9579316708782282 | 952841.89 |       501120.78
+uif_p9_12_runner  | (13 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 18-subconsulta-where-in-any.sql
+uif_p9_12_runner  | Tema    : Subconsulta multifila con IN y > ANY en WHERE (2/3)
+uif_p9_12_runner  | Pregunta: ¿Qué cuentas bancarias pertenecen a sujetos bloqueados por 'Financiamiento ilícito' (IN) y tienen un saldo superior a cualquiera (> ANY) de los saldos de cuentas emisoras en alertas críticas mayores a $900,000?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |   numero_cuenta   |      rfc      |   saldo    
+uif_p9_12_runner  | ------------------+---------------+------------
+uif_p9_12_runner  |  1295369658985347 | EDI110325IJI  | 8737851.39
+uif_p9_12_runner  |  7178154238728514 | VUK100713RWI  | 8547095.67
+uif_p9_12_runner  |  4465798586728229 | KLT260226IQ2  | 7770385.01
+uif_p9_12_runner  |  7197376426551639 | FVLH9710152IA | 7718895.43
+uif_p9_12_runner  |  6521020379366730 | KQE070215H30  | 7666551.93
+uif_p9_12_runner  |  2794751456978560 | ZPYX820429WZS | 7285429.64
+uif_p9_12_runner  |  4884333020521633 | IIZK890116S9X | 7160967.92
+uif_p9_12_runner  |  3323061345610514 | WBAX9704075UU | 5928207.08
+uif_p9_12_runner  |  1038992020053813 | YYO060712DKT  | 5917046.71
+uif_p9_12_runner  |  7557250290225738 | TEDO6401208T6 | 5814560.86
+uif_p9_12_runner  |  4258440270832295 | KTEK600420DRO | 5654852.31
+uif_p9_12_runner  |  3596516915658436 | VCCT6309183UV | 5621338.32
+uif_p9_12_runner  | (12 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 19-subconsulta-where-all.sql
+uif_p9_12_runner  | Tema    : Subconsulta multifila con > ALL en WHERE (3/3)
+uif_p9_12_runner  | Pregunta: ¿Qué reportes UIF registran un monto_total estrictamente mayor que TODOS los reportes individuales emitidos por entidades del sector 'Metales Preciosos y Joyería'?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_reporte | id_notario |         tipo_reporte          | monto_total 
+uif_p9_12_runner  | ------------+------------+-------------------------------+-------------
+uif_p9_12_runner  |          36 |        106 | Operación Relevante           | 14929979.90
+uif_p9_12_runner  |          74 |        154 | Aviso de Actividad Vulnerable | 14747382.27
+uif_p9_12_runner  |         155 |         50 | Operación Preocupante         | 14745059.52
+uif_p9_12_runner  |          76 |         25 | Operación Preocupante         | 14722167.63
+uif_p9_12_runner  |           3 |         85 | Aviso de Actividad Vulnerable | 14703573.13
+uif_p9_12_runner  |          79 |        163 | Operación Preocupante         | 14671421.89
+uif_p9_12_runner  |         122 |        107 | Aviso de Actividad Vulnerable | 14558864.92
+uif_p9_12_runner  |         180 |         93 | Operación Relevante           | 14545483.77
+uif_p9_12_runner  |         100 |        126 | Operación Relevante           | 14307234.79
+uif_p9_12_runner  |         175 |        136 | Operación Preocupante         | 14268375.99
+uif_p9_12_runner  |         109 |        124 | Operación Relevante           | 14267647.23
+uif_p9_12_runner  |         101 |         14 | Operación Inusual             | 14077204.17
+uif_p9_12_runner  | (12 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 20-subconsulta-from-1.sql
+uif_p9_12_runner  | Tema    : Subconsulta en FROM / Tabla derivada (1/2)
+uif_p9_12_runner  | Pregunta: ¿Cuál es el promedio y el máximo del monto total acumulado por institución reportante dentro de cada sector económico (agregación en dos niveles)?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |        sector_economico       | entidades_activas | promedio_acumulado_por_entidad | mayor_acumulado_entidad 
+uif_p9_12_runner  | ------------------------------+-------------------+--------------------------------+-------------------------
+uif_p9_12_runner  |  Vehículos y Blindaje         |                23 |                    14035110.83 |             30217199.42
+uif_p9_12_runner  |  Bancario y Financiero        |                18 |                    12753417.05 |             36090878.63
+uif_p9_12_runner  |  Inmobiliario y Construcción  |                15 |                    12627532.51 |             25849254.03
+uif_p9_12_runner  |  Notarial y Fe Pública        |                14 |                    12059802.04 |             25949973.92
+uif_p9_12_runner  |  Juegos con Apuesta y Sorteos |                19 |                    10586853.82 |             27375835.90
+uif_p9_12_runner  |  Activos Virtuales y Fintech  |                20 |                    10149048.49 |             27669816.08
+uif_p9_12_runner  |  Metales Preciosos y Joyería  |                16 |                     9616626.91 |             29782798.65
+uif_p9_12_runner  | (7 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 21-subconsulta-from-2.sql
+uif_p9_12_runner  | Tema    : Subconsulta en FROM / Tabla derivada (2/2)
+uif_p9_12_runner  | Pregunta: ¿Qué reportes UIF contienen desgloses en 3 o más divisas distintas y presentan una brecha mayor a $10,000,000 entre el monto_total del encabezado y la suma de sus renglones en desglose?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_reporte |         tipo_reporte          | monto_total | renglones | divisas_distintas | suma_desglose | brecha_no_desglosada 
+uif_p9_12_runner  | ------------+-------------------------------+-------------+-----------+-------------------+---------------+----------------------
+uif_p9_12_runner  |         145 | Operación Inusual             | 13953752.15 |         3 |                 3 |      50396.54 |          13903355.61
+uif_p9_12_runner  |          58 | Operación Inusual             | 13935867.26 |         3 |                 3 |      45107.92 |          13890759.34
+uif_p9_12_runner  |          35 | Operación Inusual             | 13635610.24 |         3 |                 3 |      54298.05 |          13581312.19
+uif_p9_12_runner  |          53 | Operación Relevante           | 13395681.20 |         3 |                 3 |      59963.93 |          13335717.27
+uif_p9_12_runner  |         144 | Operación Preocupante         | 12222708.92 |         3 |                 3 |      71743.40 |          12150965.52
+uif_p9_12_runner  |         154 | Operación Inusual             | 12147220.46 |         3 |                 3 |      51833.32 |          12095387.14
+uif_p9_12_runner  |         127 | Operación Preocupante         | 11580492.16 |         3 |                 3 |      58843.33 |          11521648.83
+uif_p9_12_runner  |         104 | Aviso de Actividad Vulnerable | 10888587.12 |         3 |                 3 |      86323.28 |          10802263.84
+uif_p9_12_runner  |         133 | Operación Relevante           | 10477197.77 |         3 |                 3 |      55612.56 |          10421585.21
+uif_p9_12_runner  |          31 | Aviso de Actividad Vulnerable | 10494739.12 |         3 |                 3 |      86833.69 |          10407905.43
+uif_p9_12_runner  |          77 | Aviso de Actividad Vulnerable | 10184612.81 |         3 |                 3 |      59428.85 |          10125183.96
+uif_p9_12_runner  |         181 | Operación Preocupante         | 10185044.82 |         3 |                 3 |      93813.06 |          10091231.76
+uif_p9_12_runner  | (12 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 22-correlacionada-exists.sql
+uif_p9_12_runner  | Tema    : Subconsulta correlacionada con EXISTS (1/3)
+uif_p9_12_runner  | Pregunta: ¿Qué operaciones vulnerables superan el valor pactado promedio histórico de su misma notaría y además involucran a un contribuyente que existe en lista_bloqueados?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_operacion | id_notario |      rfc      | valor_pactado 
+uif_p9_12_runner  | --------------+------------+---------------+---------------
+uif_p9_12_runner  |           144 |         12 | XEC120604HGZ  |    4876793.28
+uif_p9_12_runner  |           159 |        131 | FFLA020410MYO |    4842237.69
+uif_p9_12_runner  |           168 |        116 | RHOR4801070BV |    4317209.64
+uif_p9_12_runner  |            31 |        181 | VIJB030209T64 |    4196198.03
+uif_p9_12_runner  |           105 |         14 | RVUF521022BLJ |    4109952.64
+uif_p9_12_runner  |           139 |         85 | ILB260220MAE  |    4038283.82
+uif_p9_12_runner  |            32 |         22 | OCL150413MRU  |    4036535.91
+uif_p9_12_runner  |           125 |        167 | VQV260802ZKW  |    3774324.44
+uif_p9_12_runner  |           164 |         83 | IQX190413DUT  |    3565309.50
+uif_p9_12_runner  |           137 |         58 | YAJL90060984D |    3469170.58
+uif_p9_12_runner  |            92 |        165 | YAJL90060984D |    3368767.93
+uif_p9_12_runner  |           151 |         96 | RVUF521022BLJ |    3307934.49
+uif_p9_12_runner  |            55 |         75 | IQX190413DUT  |    3268763.66
+uif_p9_12_runner  |           121 |         33 | MSQV460120C1Q |    3190445.04
+uif_p9_12_runner  |            68 |          1 | VWAT560531L72 |    3047845.88
+uif_p9_12_runner  |           155 |         82 | TRM020628UJO  |    3001750.32
+uif_p9_12_runner  |            33 |        103 | SCU010209AT7  |    2948576.20
+uif_p9_12_runner  |            85 |        190 | MSQV460120C1Q |    2832878.17
+uif_p9_12_runner  |           163 |         96 | EZW070806RLR  |    2497953.00
+uif_p9_12_runner  |           136 |         11 | YCAI050801FYO |    2484694.06
+uif_p9_12_runner  |           174 |         87 | KOM200421TXH  |    2136250.69
+uif_p9_12_runner  |           175 |        105 | PRI161106KFX  |    1843884.59
+uif_p9_12_runner  |           150 |         54 | CXDL670401Y08 |    1532311.17
+uif_p9_12_runner  |            23 |        189 | YYO060712DKT  |    1394101.75
+uif_p9_12_runner  |            49 |         26 | RSU210810C9R  |    1239117.32
+uif_p9_12_runner  |            69 |        173 | DWLX660221QDY |     875944.74
+uif_p9_12_runner  |            18 |        196 | SCU010209AT7  |     701226.21
+uif_p9_12_runner  |           104 |         64 | KQFS481015RIX |     548124.86
+uif_p9_12_runner  | (28 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 23-correlacionada-not-exists.sql
+uif_p9_12_runner  | Tema    : Subconsulta correlacionada con NOT EXISTS (2/3)
+uif_p9_12_runner  | Pregunta: ¿Qué transferencias bancarias superiores a $900,000 MXN aún NO han generado ninguna alerta en la tabla alerta (punto ciego de monitoreo)?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_transaccion |  cuenta_origen   |  cuenta_destino  |   monto   |     fecha_hora      
+uif_p9_12_runner  | ----------------+------------------+------------------+-----------+---------------------
+uif_p9_12_runner  |              42 | 2745730319204663 | 5450459302319412 | 997010.99 | 2026-10-24 04:27:15
+uif_p9_12_runner  |              97 | 8575866941300411 | 2115032704873526 | 986374.76 | 2026-04-25 02:02:19
+uif_p9_12_runner  |              79 | 6221936982655407 | 3534784549443219 | 978571.54 | 2025-07-05 09:13:30
+uif_p9_12_runner  |              52 | 7887706695651033 | 4826300802266222 | 978494.52 | 2024-12-31 14:30:10
+uif_p9_12_runner  |             145 | 3731260790264202 | 4980622148760275 | 977366.96 | 2025-11-26 17:11:15
+uif_p9_12_runner  |               7 | 4465798586728229 | 6521020379366730 | 975999.40 | 2026-05-22 16:53:38
+uif_p9_12_runner  |             192 | 2068226289593803 | 4884333020521633 | 961890.36 | 2025-03-18 14:14:17
+uif_p9_12_runner  |              33 | 7533366698248281 | 9579316708782282 | 952841.89 | 2026-10-08 09:42:40
+uif_p9_12_runner  |              22 | 5446967597850399 | 9579316708782282 | 943537.39 | 2026-01-22 07:26:25
+uif_p9_12_runner  |             173 | 5446967597850399 | 3731260790264202 | 908348.25 | 2025-11-17 00:18:13
+uif_p9_12_runner  | (10 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 24-correlacionada-todos.sql
+uif_p9_12_runner  | Tema    : Subconsulta correlacionada con cuantificador universal «todos» / doble NOT EXISTS (3/3)
+uif_p9_12_runner  | Pregunta: ¿Qué entidades reportantes han emitido reportes en TODOS los tipos de reporte de riesgo especial ('Operación Inusual', 'Operación Preocupante' y 'Aviso de Actividad Vulnerable')?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_notario |          nombre_institucion           |       sector_economico       
+uif_p9_12_runner  | ------------+---------------------------------------+------------------------------
+uif_p9_12_runner  |          25 | Esquivel y Vigil y Asociados SA de CV | Bancario y Financiero
+uif_p9_12_runner  |          99 | Roldán Covarrubias y Zayas SA de CV   | Juegos con Apuesta y Sorteos
+uif_p9_12_runner  |         164 | Monroy-Guerra S.A. SA de CV           | Metales Preciosos y Joyería
+uif_p9_12_runner  |         189 | Niño Olivo y Saiz SA de CV            | Notarial y Fe Pública
+uif_p9_12_runner  | (4 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 25-analitica-cte-ventana-1.sql
+uif_p9_12_runner  | Tema    : Consulta analítica con WITH y funciones de ventana RANK y SUM OVER (1/3)
+uif_p9_12_runner  | Pregunta: ¿Cuáles son las 2 entidades con mayor monto reportado dentro de cada sector económico y qué porcentaje representan respecto al total de su sector?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |        sector_economico       | pos_sector | id_notario |              nombre_institucion               | total_entidad | pct_sector 
+uif_p9_12_runner  | ------------------------------+------------+------------+-----------------------------------------------+---------------+------------
+uif_p9_12_runner  |  Activos Virtuales y Fintech  |          1 |         53 | Club Solano Mora y Godínez SA de CV           |   27669816.08 |      13.63
+uif_p9_12_runner  |  Activos Virtuales y Fintech  |          2 |         12 | Pichardo S.A. de C.V. SA de CV                |   21450158.98 |      10.57
+uif_p9_12_runner  |  Bancario y Financiero        |          1 |         25 | Esquivel y Vigil y Asociados SA de CV         |   36090878.63 |      15.72
+uif_p9_12_runner  |  Bancario y Financiero        |          2 |         85 | Téllez-Olvera SA de CV                        |   28514662.88 |      12.42
+uif_p9_12_runner  |  Inmobiliario y Construcción  |          1 |        154 | Industrias Villagómez y Alcántar SA de CV     |   25849254.03 |      13.65
+uif_p9_12_runner  |  Inmobiliario y Construcción  |          2 |        124 | Zepeda A.C. SA de CV                          |   25708490.25 |      13.57
+uif_p9_12_runner  |  Juegos con Apuesta y Sorteos |          1 |          2 | Villaseñor-Esquibel SA de CV                  |   27375835.90 |      13.61
+uif_p9_12_runner  |  Juegos con Apuesta y Sorteos |          2 |         99 | Roldán Covarrubias y Zayas SA de CV           |   20881758.86 |      10.38
+uif_p9_12_runner  |  Metales Preciosos y Joyería  |          1 |         18 | Gaona y Acosta e Hijos SA de CV               |   29782798.65 |      19.36
+uif_p9_12_runner  |  Metales Preciosos y Joyería  |          2 |         10 | Corporacin Aguilera Sisneros y Villa SA de CV |   19658115.51 |      12.78
+uif_p9_12_runner  |  Notarial y Fe Pública        |          1 |         93 | Rentería-Báez SA de CV                        |   25949973.92 |      15.37
+uif_p9_12_runner  |  Notarial y Fe Pública        |          2 |        189 | Niño Olivo y Saiz SA de CV                    |   25229044.08 |      14.94
+uif_p9_12_runner  |  Vehículos y Blindaje         |          1 |        179 | Santiago Prieto y Cortés SA de CV             |   30217199.42 |       9.36
+uif_p9_12_runner  |  Vehículos y Blindaje         |          2 |        148 | Canales y Terán y Asociados SA de CV          |   29583099.61 |       9.16
+uif_p9_12_runner  | (14 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 26-analitica-ventana-acumulado-2.sql
+uif_p9_12_runner  | Tema    : Consulta analítica con acumulado progresivo y media móvil en ventana (2/3)
+uif_p9_12_runner  | Pregunta: Para las 10 transferencias de mayor monto que detonaron alerta 'Crítica', ¿cómo evolucionan cronológicamente el monto acumulado progresivo y el promedio móvil de 3 eventos?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_transaccion |     fecha_hora      |  cuenta_origen   |   monto   | monto_acumulado_progresivo | media_movil_3_eventos 
+uif_p9_12_runner  | ----------------+---------------------+------------------+-----------+----------------------------+-----------------------
+uif_p9_12_runner  |               3 | 2024-12-31 08:41:59 | 9059231552006101 | 931484.51 |                  931484.51 |             931484.51
+uif_p9_12_runner  |             101 | 2025-02-02 13:52:21 | 3034484965218178 | 792120.81 |                 1723605.32 |             861802.66
+uif_p9_12_runner  |              14 | 2025-02-07 14:22:32 | 6385728302345922 | 846685.97 |                 2570291.29 |             856763.76
+uif_p9_12_runner  |              85 | 2025-04-16 07:48:48 | 2801661046809953 | 871353.49 |                 3441644.78 |             836720.09
+uif_p9_12_runner  |             133 | 2025-08-08 13:48:26 | 2100590128581265 | 939647.00 |                 4381291.78 |             885895.49
+uif_p9_12_runner  |              34 | 2025-11-03 21:23:00 | 1691996267280637 | 807572.30 |                 5188864.08 |             872857.60
+uif_p9_12_runner  |             148 | 2026-02-15 11:32:06 | 2615639639411028 | 801271.39 |                 5990135.47 |             849496.90
+uif_p9_12_runner  |             167 | 2026-05-12 21:28:49 | 1169389549057533 | 894657.49 |                 6884792.96 |             834500.39
+uif_p9_12_runner  |             111 | 2026-08-27 13:44:09 | 9458497750856794 | 896706.59 |                 7781499.55 |             864211.82
+uif_p9_12_runner  |             193 | 2026-09-08 15:26:21 | 7188366313795421 | 793256.66 |                 8574756.21 |             861540.25
+uif_p9_12_runner  | (10 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | Archivo : 27-analitica-ventana-lag-3.sql
+uif_p9_12_runner  | Tema    : Consulta analítica con LAG y DENSE_RANK en ventana (3/3)
+uif_p9_12_runner  | Pregunta: En las entidades con 3 o más reportes emitidos, ¿cuál fue la variación monetaria respecto al reporte inmediato anterior de esa misma entidad (LAG) y su rango interno (DENSE_RANK)?
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  |  id_notario | id_reporte | fecha_recepcion | monto_total | monto_reporte_previo | variacion_respecto_previo | rango_monto_en_entidad 
+uif_p9_12_runner  | ------------+------------+-----------------+-------------+----------------------+---------------------------+------------------------
+uif_p9_12_runner  |           2 |         57 | 2025-11-11      | 11597524.94 |                      |                           |                      1
+uif_p9_12_runner  |           2 |        165 | 2026-09-21      |  9064623.83 |          11597524.94 |               -2532901.11 |                      2
+uif_p9_12_runner  |           2 |         22 | 2026-10-06      |  6713687.13 |           9064623.83 |               -2350936.70 |                      3
+uif_p9_12_runner  |           5 |         81 | 2025-12-05      |  5766452.42 |                      |                           |                      1
+uif_p9_12_runner  |           5 |         49 | 2026-01-05      |  2699687.23 |           5766452.42 |               -3066765.19 |                      2
+uif_p9_12_runner  |           5 |         60 | 2026-10-26      |   467765.34 |           2699687.23 |               -2231921.89 |                      3
+uif_p9_12_runner  |          12 |         32 | 2025-12-03      | 13288850.18 |                      |                           |                      1
+uif_p9_12_runner  |          12 |         64 | 2026-08-24      |  7711876.50 |          13288850.18 |               -5576973.68 |                      2
+uif_p9_12_runner  |          12 |         40 | 2026-10-14      |   449432.30 |           7711876.50 |               -7262444.20 |                      3
+uif_p9_12_runner  |          18 |         46 | 2026-02-01      |  8249006.68 |                      |                           |                      2
+uif_p9_12_runner  |          18 |         35 | 2026-07-19      | 13635610.24 |           8249006.68 |                5386603.56 |                      1
+uif_p9_12_runner  |          18 |        148 | 2026-09-05      |  7898181.73 |          13635610.24 |               -5737428.51 |                      3
+uif_p9_12_runner  |          25 |         63 | 2026-03-28      | 10873971.88 |                      |                           |                      2
+uif_p9_12_runner  |          25 |         31 | 2026-09-05      | 10494739.12 |          10873971.88 |                -379232.76 |                      3
+uif_p9_12_runner  |          25 |         76 | 2026-10-24      | 14722167.63 |          10494739.12 |                4227428.51 |                      1
+uif_p9_12_runner  |          43 |         39 | 2026-01-04      |  3150212.83 |                      |                           |                      3
+uif_p9_12_runner  |          43 |        140 | 2026-03-30      |  3830424.97 |           3150212.83 |                 680212.14 |                      2
+uif_p9_12_runner  |          43 |        158 | 2026-05-28      |  4432227.50 |           3830424.97 |                 601802.53 |                      1
+uif_p9_12_runner  |          44 |        191 | 2026-05-04      |  1626771.67 |                      |                           |                      2
+uif_p9_12_runner  |          44 |        150 | 2026-05-20      |  5651038.26 |           1626771.67 |                4024266.59 |                      1
+uif_p9_12_runner  |          44 |        147 | 2026-10-28      |    73599.73 |           5651038.26 |               -5577438.53 |                      3
+uif_p9_12_runner  |          45 |         28 | 2025-11-12      |  3774565.52 |                      |                           |                      3
+uif_p9_12_runner  |          45 |        116 | 2025-12-04      |  5737731.05 |           3774565.52 |                1963165.53 |                      2
+uif_p9_12_runner  |          45 |         69 | 2026-07-16      |  6061985.37 |           5737731.05 |                 324254.32 |                      1
+uif_p9_12_runner  |          53 |         17 | 2026-01-14      | 13063213.56 |                      |                           |                      2
+uif_p9_12_runner  |          53 |         95 | 2026-03-26      | 13604149.26 |          13063213.56 |                 540935.70 |                      1
+uif_p9_12_runner  |          53 |          4 | 2026-10-27      |  1002453.26 |          13604149.26 |              -12601696.00 |                      3
+uif_p9_12_runner  |          85 |         91 | 2026-06-21      |  4207990.33 |                      |                           |                      3
+uif_p9_12_runner  |          85 |          6 | 2026-10-27      |  9603099.42 |           4207990.33 |                5395109.09 |                      2
+uif_p9_12_runner  |          85 |          3 | 2026-10-30      | 14703573.13 |           9603099.42 |                5100473.71 |                      1
+uif_p9_12_runner  |          93 |        180 | 2025-11-13      | 14545483.77 |                      |                           |                      1
+uif_p9_12_runner  |          93 |        170 | 2025-12-27      |  5707613.69 |          14545483.77 |               -8837870.08 |                      2
+uif_p9_12_runner  |          93 |        110 | 2026-01-25      |  5696876.46 |           5707613.69 |                 -10737.23 |                      3
+uif_p9_12_runner  |          96 |         59 | 2026-10-26      |  3039786.08 |                      |                           |                      3
+uif_p9_12_runner  |          96 |         87 | 2026-10-27      |  4484390.22 |           3039786.08 |                1444604.14 |                      2
+uif_p9_12_runner  |          96 |        123 | 2026-10-31      |  7368789.16 |           4484390.22 |                2884398.94 |                      1
+uif_p9_12_runner  |          99 |        138 | 2026-01-12      | 10605743.09 |                      |                           |                      1
+uif_p9_12_runner  |          99 |         11 | 2026-10-17      |  3128089.83 |          10605743.09 |               -7477653.26 |                      3
+uif_p9_12_runner  |          99 |          5 | 2026-10-31      |  7147925.94 |           3128089.83 |                4019836.11 |                      2
+uif_p9_12_runner  |         102 |         43 | 2026-05-06      |   210523.55 |                      |                           |                      2
+uif_p9_12_runner  |         102 |        146 | 2026-07-21      |   145983.59 |            210523.55 |                 -64539.96 |                      3
+uif_p9_12_runner  |         102 |         67 | 2026-08-06      |  1856019.22 |            145983.59 |                1710035.63 |                      1
+uif_p9_12_runner  |         148 |        198 | 2026-03-26      |  9677598.78 |                      |                           |                      2
+uif_p9_12_runner  |         148 |         25 | 2026-09-28      | 11072496.13 |           9677598.78 |                1394897.35 |                      1
+uif_p9_12_runner  |         148 |         20 | 2026-10-03      |  8833004.70 |          11072496.13 |               -2239491.43 |                      3
+uif_p9_12_runner  |         159 |         29 | 2025-12-19      |  6894530.87 |                      |                           |                      2
+uif_p9_12_runner  |         159 |         86 | 2026-01-25      |   945849.10 |           6894530.87 |               -5948681.77 |                      3
+uif_p9_12_runner  |         159 |        177 | 2026-09-07      |  7747964.32 |            945849.10 |                6802115.22 |                      1
+uif_p9_12_runner  |         164 |         41 | 2026-04-22      |  5748275.74 |                      |                           |                      2
+uif_p9_12_runner  |         164 |        179 | 2026-07-31      |   298623.05 |           5748275.74 |               -5449652.69 |                      3
+uif_p9_12_runner  |         164 |         82 | 2026-09-04      |  7576129.66 |            298623.05 |                7277506.61 |                      1
+uif_p9_12_runner  |         171 |         19 | 2025-12-25      |  2423779.69 |                      |                           |                      2
+uif_p9_12_runner  |         171 |         80 | 2026-05-10      |  1059326.58 |           2423779.69 |               -1364453.11 |                      3
+uif_p9_12_runner  |         171 |         96 | 2026-10-19      | 12031704.52 |           1059326.58 |               10972377.94 |                      1
+uif_p9_12_runner  |         179 |        173 | 2025-12-26      | 10892041.80 |                      |                           |                      1
+uif_p9_12_runner  |         179 |         77 | 2026-05-26      | 10184612.81 |          10892041.80 |                -707428.99 |                      2
+uif_p9_12_runner  |         179 |         97 | 2026-08-05      |  9140544.81 |          10184612.81 |               -1044068.00 |                      3
+uif_p9_12_runner  |         189 |        131 | 2026-06-12      |  3673175.39 |                      |                           |                      3
+uif_p9_12_runner  |         189 |        181 | 2026-06-20      | 10185044.82 |           3673175.39 |                6511869.43 |                      2
+uif_p9_12_runner  |         189 |         85 | 2026-10-04      | 11370823.87 |          10185044.82 |                1185779.05 |                      1
+uif_p9_12_runner  |         193 |        163 | 2026-09-12      |  9996568.06 |                      |                           |                      1
+uif_p9_12_runner  |         193 |        176 | 2026-09-25      |  5558026.93 |           9996568.06 |               -4438541.13 |                      3
+uif_p9_12_runner  |         193 |        128 | 2026-09-27      |  7668645.03 |           5558026.93 |                2110618.10 |                      2
+uif_p9_12_runner  | (63 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ######################################################################
+uif_p9_12_runner  | # [PASO 3] EJECUTANDO PRUEBAS DE VISTAS, LOTE Y PARTE 4 (TRIGGERS/SP)
+uif_p9_12_runner  | ######################################################################
+uif_p9_12_runner  | 
+uif_p9_12_runner  | >>> Ejecutando bateria de pruebas: 01-pruebas-vistas.sql
+uif_p9_12_runner  | Pager usage is off.
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | PRUEBA 2.2: VISTAS (REPORTE, SEGURIDAD Y ACTUALIZACION)
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | --- [1] Muestra de vw_reporte_expedientes_riesgo (4 tablas) ---
+uif_p9_12_runner  |  num_expediente |         fiscal_asignado          | id_alerta | nivel_riesgo | monto_transaccion | rfc_titular_origen 
+uif_p9_12_runner  | ----------------+----------------------------------+-----------+--------------+-------------------+--------------------
+uif_p9_12_runner  |             152 | Ing. José Mascareñas             |       139 | Medio        |         994407.33 | TMNM671122LA8
+uif_p9_12_runner  |             158 | Flavio Santacruz                 |       156 | Bajo         |         994407.33 | TMNM671122LA8
+uif_p9_12_runner  |             189 | Reynaldo Jos Barrientos Menchaca |       147 | Alto         |         994407.33 | TMNM671122LA8
+uif_p9_12_runner  |              90 | Ivonne Zoé Grijalva del Río      |        46 | Bajo         |         988244.49 | ZNYC5210158G8
+uif_p9_12_runner  |              29 | Ing. Julio Rosales               |        91 | Alto         |         971694.81 | VIB160319QGU
+uif_p9_12_runner  | (5 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | --- [2] Capacidad de actualizacion (is_updatable) en information_schema.views ---
+uif_p9_12_runner  |              vista             | is_updatable | is_insertable_into 
+uif_p9_12_runner  | -------------------------------+--------------+--------------------
+uif_p9_12_runner  |  vw_bienes_alto_valor          | YES          | YES
+uif_p9_12_runner  |  vw_contribuyente_publico      | YES          | YES
+uif_p9_12_runner  |  vw_reporte_expedientes_riesgo | NO           | NO
+uif_p9_12_runner  | (3 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | --- [3] Prueba de seguridad con rol_consulta ---
+uif_p9_12_runner  | SET
+uif_p9_12_runner  |       rfc      |            actividad_economica             | codigo_postal 
+uif_p9_12_runner  | ---------------+--------------------------------------------+---------------
+uif_p9_12_runner  |  GARM9004128A1 | Servicios de consultoria en informatica    | 03920
+uif_p9_12_runner  |  TLM8401017H2  | Comercio al por mayor de equipo de computo | 06600
+uif_p9_12_runner  | (2 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | RESET
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/01-pruebas-vistas.sql:52: NOTICE:  OK [Seguridad]: rol_consulta no pudo leer tabla base contribuyente (permission denied for table contribuyente).
+uif_p9_12_runner  | DO
+uif_p9_12_runner  | --- [4] Prueba de UPDATE sobre vistas ---
+uif_p9_12_runner  | BEGIN
+uif_p9_12_runner  | UPDATE 1
+uif_p9_12_runner  |  id_bien |  tipo_bien  | valor_comercial 
+uif_p9_12_runner  | ---------+-------------+-----------------
+uif_p9_12_runner  |        1 | Embarcación |      1946014.44
+uif_p9_12_runner  | (1 row)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ROLLBACK
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/01-pruebas-vistas.sql:97: NOTICE:  OK [CHECK OPTION]: Rechazado UPDATE fuera de rango en vw_bienes_alto_valor (new row violates check option for view "vw_bienes_alto_valor").
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/01-pruebas-vistas.sql:97: NOTICE:  OK [Vista JOIN no actualizable]: PostgreSQL rechazo UPDATE en vw_reporte_expedientes_riesgo (cannot update view "vw_reporte_expedientes_riesgo").
+uif_p9_12_runner  | DO
+uif_p9_12_runner  | 
+uif_p9_12_runner  | >>> Ejecutando bateria de pruebas: 02-pruebas-lote.sql
+uif_p9_12_runner  | Pager usage is off.
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | PRUEBA 2.4: EDICION DE VALORES EN LOTE DENTRO DE UNA TRANSACCION
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | --- Conteos ANTES de la transaccion en lote ---
+uif_p9_12_runner  |  activas_antes | historicas_antes | en_revision_antes 
+uif_p9_12_runner  | ---------------+------------------+-------------------
+uif_p9_12_runner  |            200 |                0 |                 0
+uif_p9_12_runner  | (1 row)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | BEGIN
+uif_p9_12_runner  | INSERT 0 33
+uif_p9_12_runner  | UPDATE 18
+uif_p9_12_runner  | DELETE 33
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/02-pruebas-lote.sql:83: NOTICE:  OK [Conservacion verificada]: activas=167, historicas=33, suma_exacta=200, duplicados=0
+uif_p9_12_runner  | DO
+uif_p9_12_runner  | --- Conteos DESPUES de la transaccion en lote ---
+uif_p9_12_runner  |  activas_despues | historicas_despues | suma_total_conservada | duplicados | en_revision_despues 
+uif_p9_12_runner  | -----------------+--------------------+-----------------------+------------+---------------------
+uif_p9_12_runner  |              167 |                 33 |                   200 |          0 |                  18
+uif_p9_12_runner  | (1 row)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | COMMIT
+uif_p9_12_runner  | 
+uif_p9_12_runner  | >>> Ejecutando bateria de pruebas: 03-pruebas-disparadores.sql
+uif_p9_12_runner  | Pager usage is off.
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | PRUEBA 4.2: DISPARADORES DEL PROYECTO PROPIO (BEFORE, AFTER, DERIVADO)
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | --- [1] Prueba de Disparador BEFORE en transaccion ---
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/03-pruebas-disparadores.sql:63: NOTICE:  OK [BEFORE no bloquea]: Transferencia licita 9001 entre 1092525052752289 y 1158031497427759 aceptada.
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/03-pruebas-disparadores.sql:63: NOTICE:  OK [BEFORE actua y rechaza]: UIF-BLOQUEO-ORIGEN: Operacion rechazada. El titular origen (YYO060712DKT) esta bloqueado por: Financiamiento ilícito.
+uif_p9_12_runner  | DO
+uif_p9_12_runner  | --- [2] Prueba de Disparador AFTER de auditoria en lista_bloqueados ---
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/03-pruebas-disparadores.sql:106: NOTICE:  OK [AFTER auditoria]: Se registraron exactamente 3 eventos (INSERT, UPDATE, DELETE) y 0 en sentencia vacia.
+uif_p9_12_runner  | DO
+uif_p9_12_runner  |  id_evento |  tabla_afectada  | operacion | rfc_afectado  | usuario_bd |                          detalle_anterior                           |                            detalle_nuevo                            
+uif_p9_12_runner  | -----------+------------------+-----------+---------------+------------+---------------------------------------------------------------------+---------------------------------------------------------------------
+uif_p9_12_runner  |          1 | lista_bloqueados | INSERT    | GARM9004128A1 | postgres   |                                                                     | id_bloqueo=9901, motivo=Investigacion preliminar, fecha=2026-12-09
+uif_p9_12_runner  |          2 | lista_bloqueados | UPDATE    | GARM9004128A1 | postgres   | id_bloqueo=9901, motivo=Investigacion preliminar, fecha=2026-12-09  | id_bloqueo=9901, motivo=Orden judicial confirmada, fecha=2026-12-09
+uif_p9_12_runner  |          3 | lista_bloqueados | DELETE    | GARM9004128A1 | postgres   | id_bloqueo=9901, motivo=Orden judicial confirmada, fecha=2026-12-09 | 
+uif_p9_12_runner  | (3 rows)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | --- [3] Prueba de Disparador de dato derivado en reporte_uif ---
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/03-pruebas-disparadores.sql:175: NOTICE:  OK [Dato derivado cuadrado]: 0 reportes descuadrados tras INSERT, UPDATE y DELETE en desglose.
+uif_p9_12_runner  | DO
+uif_p9_12_runner  | 
+uif_p9_12_runner  | >>> Ejecutando bateria de pruebas: 04-pruebas-procedimientos-permisos.sql
+uif_p9_12_runner  | Pager usage is off.
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | PRUEBA 4.3 Y 4.4: PROCEDIMIENTOS ALMACENADOS Y PERMISOS (SECURITY DEFINER)
+uif_p9_12_runner  | ======================================================================
+uif_p9_12_runner  | --- [1] Comprobacion de bloqueo de escritura directa para rol_app en transaccion ---
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/04-pruebas-procedimientos-permisos.sql:29: NOTICE:  OK [Escritura directa bloqueada a rol_app]: permission denied for table transaccion
+uif_p9_12_runner  | DO
+uif_p9_12_runner  | --- [2] Conteos y saldos ANTES de llamar sp_registrar_transferencia_segura como rol_app ---
+uif_p9_12_runner  |  tx_antes | alertas_antes | saldo_origen_antes | saldo_destino_antes 
+uif_p9_12_runner  | ----------+---------------+--------------------+---------------------
+uif_p9_12_runner  |       200 |           200 |         5822475.00 |          4137176.32
+uif_p9_12_runner  | (1 row)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | SET
+uif_p9_12_runner  | CALL
+uif_p9_12_runner  | RESET
+uif_p9_12_runner  | --- Conteos y saldos DESPUES de la llamada exitosa como rol_app ---
+uif_p9_12_runner  |  tx_despues | alertas_despues | saldo_origen_despues | saldo_destino_despues 
+uif_p9_12_runner  | ------------+-----------------+----------------------+-----------------------
+uif_p9_12_runner  |         201 |             201 |           5222475.00 |            4737176.32
+uif_p9_12_runner  | (1 row)
+uif_p9_12_runner  | 
+uif_p9_12_runner  | --- [3] Llamada RECHAZADA a sp_registrar_transferencia_segura (valida rollback limpio) ---
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/04-pruebas-procedimientos-permisos.sql:81: NOTICE:  OK [Procedimiento 1 rechazo operacion invalida]: SP-VAL-05: Fondos insuficientes en cuenta 1869227312067828 (saldo disponible: 5222475.00, requerido: 999999999.00).
+uif_p9_12_runner  | DO
+uif_p9_12_runner  | --- [4] Prueba de sp_escalar_alerta_a_expediente (llamada exitosa y rechazada) ---
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/04-pruebas-procedimientos-permisos.sql:137: NOTICE:  OK [Procedimiento 2 exitoso]: Expediente 9801 creado para alerta 201 (total expedientes: 200 -> 201).
+uif_p9_12_runner  | psql:/workspace/practica9-12/pruebas/04-pruebas-procedimientos-permisos.sql:137: NOTICE:  OK [Procedimiento 2 rechazo alerta improcedente]: SP-EXP-04: La alerta 201 ya cuenta con un expediente abierto.
+uif_p9_12_runner  | DO
+uif_p9_12_runner  | 
+uif_p9_12_runner  | ######################################################################
+uif_p9_12_runner  | # PROCESO COMPLETO FINALIZADO SIN ERRORES (EXIT CODE 0)
+uif_p9_12_runner  | ######################################################################
+[Kuif_p9_12_runner exited with code 0
+[31m[1mAborting on container exit...[0m
+ Container uif_p9_12_runner  Stopping
+ Container uif_p9_12_runner  Stopped
+ Container uif_p9_12_db  Stopping
+uif_p9_12_db      | 2026-12-09 21:54:20.152 UTC [1] LOG:  received fast shutdown request
+uif_p9_12_db      | 2026-12-09 21:54:20.155 UTC [1] LOG:  aborting any active transactions
+uif_p9_12_db      | 2026-12-09 21:54:20.158 UTC [1] LOG:  background worker "logical replication launcher" (PID 33) exited with exit code 1
+uif_p9_12_db      | 2026-12-09 21:54:20.161 UTC [28] LOG:  shutting down
+uif_p9_12_db      | 2026-12-09 21:54:20.163 UTC [28] LOG:  checkpoint starting: shutdown immediate
+uif_p9_12_db      | 2026-12-09 21:54:20.256 UTC [28] LOG:  checkpoint complete: wrote 1045 buffers (6.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.038 s, sync=0.047 s, total=0.096 s; sync files=398, longest=0.004 s, average=0.001 s; distance=5109 kB, estimate=5109 kB; lsn=0/2CFBC50, redo lsn=0/2CFBC50
+uif_p9_12_db      | 2026-12-09 21:54:20.268 UTC [1] LOG:  database system is shut down
+ Container uif_p9_12_db  Stopped
+[Kuif_p9_12_db exited with code 0

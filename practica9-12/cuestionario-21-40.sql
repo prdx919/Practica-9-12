@@ -1,0 +1,23 @@
+-- ============================================================================
+-- Ejercicio 3.2: Preguntas 21 a 40 de universidad_avanzada (Práctica 5.1, 2027-1)
+-- ============================================================================
+-- NOTA IMPORTANTE PARA COMPLETAR ESTE ARCHIVO:
+-- Los scripts de esquema/datos de `universidad_avanzada` (revisados para 2027-1)
+-- y el enunciado de las preguntas 21 a 40 de la Práctica 5.1 no se encontraban
+-- descargados localmente en esta máquina al momento de generar la carpeta AQUIAQUIAQUI.
+--
+-- En cuanto descargues `universidad_avanzada` del repositorio del taller del profesor:
+--   1. Recuerda usar `RANK() OVER (ORDER BY ... DESC)` o `DENSE_RANK()` / CTE `WITH`
+--      en todas las preguntas que pidan «el más» o «la más» para conservar empates
+--      (jamás `LIMIT 1` sin control de empates).
+--   2. Para la pregunta 36, utiliza la columna oficial `grupos.inscritos` de control escolar.
+--
+-- Patrón recomendado libre de pérdida por empates para PostgreSQL 17:
+-- WITH conteos AS (
+--     SELECT clave_entidad, COUNT(*) AS total,
+--            RANK() OVER (ORDER BY COUNT(*) DESC) AS rk
+--     FROM ...
+--     GROUP BY clave_entidad
+-- )
+-- SELECT clave_entidad, total FROM conteos WHERE rk = 1;
+-- ============================================================================

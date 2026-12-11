@@ -1,0 +1,51 @@
+name: Practica 9-12 Database CI
+
+on:
+  pull_request:
+    branches: [ "main", "master" ]
+  push:
+    branches: [ "practica9-12" ]
+
+jobs:
+  verify-uif-database:
+    name: Rebuild Schema, Run Queries & Test Triggers/Procedures
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: contrasena_de_prueba
+          POSTGRES_DB: uif_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: contrasena_de_prueba
+      PGDATABASE: uif_db
+      BASE_DIR: ${{ github.workspace }}/practica9-12
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client tools
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Run full clean rebuild, 27 Part 3 queries, and Part 4 tests
+        run: sh practica9-12/scripts/run_all.sh
+
+      - name: Verify non-empty query output on UIF schema
+        run: |
+          ROW_COUNT=$(psql -t -A -d uif_db -c "SELECT COUNT(*) FROM public.vw_reporte_expedientes_riesgo;")
+          echo "Rows in vw_reporte_expedientes_riesgo: ${ROW_COUNT}"
+          test "${ROW_COUNT}" -gt 0

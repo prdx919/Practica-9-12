@@ -1,0 +1,75 @@
+Pager usage is off.
+=== INTEGRANTE 1: MARTINEZ RUIZ CESAR JAVIER (3 CONSULTAS INEDITAS) ===
+--- [Cesar-1] Correlacionada (EXISTS + umbral propio): Cuentas cuyo saldo es menor a la suma de lo que han recibido como cuenta_destino en transferencias alertadas ---
+  numero_cuenta   |      rfc      |   saldo    | monto_alertado_recibido 
+------------------+---------------+------------+-------------------------
+ 4825397826212336 | ISH220621J49  |  589969.37 |              1893269.95
+ 2890078206365293 | SIEY960418MDD | 1818313.58 |              1731559.34
+ 9837046094658472 | ILB260220MAE  | 1202021.46 |              1496173.49
+ 1966693877642406 | QWT160405DNT  | 1171271.55 |              1464407.16
+ 8382177329118578 | IVNS661005K3N |   71291.02 |              1422671.83
+ 8996635230804221 | OCL150413MRU  |  853055.17 |              1202400.48
+ 7244538328376944 | QFXW861020CIY | 1228307.44 |              1159734.21
+ 3607252946789883 | OYG110309OGX  |  241226.62 |               988244.49
+ 4671132863528505 | TJKO530612HTC | 1007835.31 |               428669.42
+(9 rows)
+
+--- [Cesar-2] Personas fisicas que compraron Aeronaves o Embarcaciones en operaciones vulnerables con valor pactado > 2,000,000 ---
+      rfc      |           nombre            | ingresos  |  tipo_bien  | valor_pactado | anios_ingreso_equivalentes 
+---------------+-----------------------------+-----------+-------------+---------------+----------------------------
+ WOKD730105WB0 | Luisa Leonor Barrios Toledo |  76300.27 | Aeronave    |    4173955.34 |                      54.70
+ FFLA020410MYO | Renato José Preciado        | 255893.33 | Aeronave    |    4842237.69 |                      18.92
+ HOAH690329PUX | Ing. Adalberto Carrasco     | 289313.56 | Embarcación |    4416678.66 |                      15.27
+ OVPD740805EL6 | Cristobal Alcaraz           | 177267.18 | Embarcación |    2434768.45 |                      13.74
+ QWQD990926CPK | Nicolás César Montoya       | 465559.78 | Embarcación |    4994118.05 |                      10.73
+ ATUC950629PG8 | Gregorio Jaimes Domínguez   | 391762.86 | Embarcación |    3179497.70 |                       8.12
+ MSQV460120C1Q | Ing. Rosario Matías         | 485075.71 | Embarcación |    2832878.17 |                       5.84
+(7 rows)
+
+--- [Cesar-3] Fiscales con 2 o mas expedientes asignados cuyo riesgo incluye al menos un caso Critico ---
+ fiscal_asignado | expedientes_asignados | monto_bajo_investigacion 
+-----------------+-----------------------+--------------------------
+(0 rows)
+
+=== INTEGRANTE 2: FUNES SANTAMARIA JOSE ROBERTO (3 CONSULTAS INEDITAS) ===
+--- [Roberto-1] Correlacionada (NOT EXISTS + comparacion): Personas morales constituidas antes del anio 2000 que adquirieron bienes vulnerables sin estar en lista_bloqueados ---
+     rfc      |            razon_social            | fecha_constitucion | id_operacion | valor_pactado 
+--------------+------------------------------------+--------------------+--------------+---------------
+ TIC110701ALM | Cornejo-Espinosa                   | 1978-09-20         |           67 |    4570951.02
+ LPI04032800E | Aparicio S.C.                      | 1984-12-10         |          113 |    4251147.27
+ NKK090528FV1 | Caballero Ozuna y Herrera          | 1988-12-12         |           58 |    4213768.98
+ PFD210901F0V | Tejeda y Noriega e Hijos           | 1984-07-09         |           79 |    4043988.33
+ LAP030128HVN | Ruiz A.C.                          | 1977-04-07         |           71 |    3938653.12
+ YYK10041998B | Club Frías y Lebrón                | 1980-06-12         |          114 |    3762297.15
+ NKE990815LH6 | Arevalo y Navarrete S.A. de C.V.   | 1988-10-05         |            2 |    3661267.63
+ IHL05022152W | Grupo Rentería Cardenas y Casillas | 1993-11-22         |          192 |    3615326.65
+ NKE990815LH6 | Arevalo y Navarrete S.A. de C.V.   | 1988-10-05         |          143 |    2932575.10
+ ZDN230719AXP | Despacho Acevedo y Corrales        | 1994-09-16         |          166 |    2910121.56
+ CGF050914SA7 | Mejía-Corrales                     | 1978-10-19         |          118 |    2590892.33
+ BAE160608RP2 | Vanegas y Chapa S.A.               | 1989-06-29         |           34 |    2190716.92
+(12 rows)
+
+--- [Roberto-2] Concentracion de divisas extranjeras distintas de MXN en desgloses de reportes de Operacion Preocupante ---
+ divisa | renglones_preocupantes | monto_divisa | promedio_renglon 
+--------+------------------------+--------------+------------------
+ EUR    |                     20 |    484851.20 |         24242.56
+ CHF    |                     16 |    469709.62 |         29356.85
+ USD    |                     15 |    419504.48 |         27966.97
+ CAD    |                     11 |    300151.06 |         27286.46
+ GBP    |                      5 |    101319.51 |         20263.90
+(5 rows)
+
+--- [Roberto-3] Entidades del sector Juegos con Apuesta y Sorteos que registran tanto reportes UIF como operaciones vulnerables ---
+ id_notario |          nombre_institucion           | num_reportes | num_op_vulnerables 
+------------+---------------------------------------+--------------+--------------------
+         87 | Maestas y Cabán S.A. SA de CV         |            1 |                  3
+         95 | Partida-Ornelas S.A. SA de CV         |            1 |                  1
+         99 | Roldán Covarrubias y Zayas SA de CV   |            3 |                  1
+        136 | Laboratorios Barajas y Garay SA de CV |            1 |                  1
+        144 | Ordóñez S.A. SA de CV                 |            2 |                  1
+        145 | Garay y Barraza e Hijos SA de CV      |            1 |                  2
+        151 | Laboratorios Matías-Rosario SA de CV  |            1 |                  1
+        160 | Laboratorios Zamora y Quiroz SA de CV |            1 |                  1
+        198 | Despacho Carrión-Caballero SA de CV   |            2 |                  2
+(9 rows)
+
